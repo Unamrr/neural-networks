@@ -13,7 +13,7 @@ namespace MO31_Puhlikova_Mrrr.NeuroNet
         private double derivative;//производная
 
         //константы для функции активации
-        private double a = 0.01d;//мне поменять
+        private double a = 3.0d;//мне поменять
 
         //свойства
         public double[] Weights { get => weights; set => weights = value; }
@@ -55,12 +55,12 @@ namespace MO31_Puhlikova_Mrrr.NeuroNet
         //функция активации нейрона
         private double Logistic(double sum)
         {
-            return 1.0 / (1.0 + Exp(-sum));
+            return 1.0 / (1.0 + Exp(-a * sum));
         }
         private double Logistic_Derivator(double sum)
         {
             double y = Logistic(sum);
-            return y * (1.0 - y);
+            return a * y * (1.0 - y);
         }
     }
 }
