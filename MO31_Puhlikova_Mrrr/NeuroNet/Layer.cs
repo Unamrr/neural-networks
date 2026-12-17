@@ -14,8 +14,8 @@ namespace MO31_Puhlikova_Mrrr.NeuroNet
 
         protected int numofneurons;
         protected int numofprevneurons;
-        protected const double learningrate = 0.35d;
-        protected const double momentum = 0.5d;
+        protected const double learningrate = 0.18d;
+        protected const double momentum = 0.06d;
         protected double[,] lastdeltaweights;
         protected Neuron[] neurons;
 
@@ -38,8 +38,8 @@ namespace MO31_Puhlikova_Mrrr.NeuroNet
             neurons = new Neuron[non];
             name_Layer = nm_Layer;
 
-            //pathDirWeights = AppDomain.CurrentDomain.BaseDirectory + "memory\\";
-            pathDirWeights = AppDomain.CurrentDomain.BaseDirectory;
+            pathDirWeights = AppDomain.CurrentDomain.BaseDirectory + "memory\\";
+            //pathDirWeights = AppDomain.CurrentDomain.BaseDirectory;
             pathFileWeights = pathDirWeights + name_Layer + "_memory.csv";
 
             lastdeltaweights = new double[non, nopn + 1];
