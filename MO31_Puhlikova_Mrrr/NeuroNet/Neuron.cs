@@ -13,7 +13,7 @@ namespace MO31_Puhlikova_Mrrr.NeuroNet
         private double derivative;//производная
 
         //константы для функции активации
-        private double a = 3.0d;//мне поменять
+        private double a = 1.0d;//мне поменять
 
         //свойства
         public double[] Weights { get => weights; set => weights = value; }
