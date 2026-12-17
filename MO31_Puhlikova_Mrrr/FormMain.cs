@@ -87,7 +87,6 @@ namespace MO31_Puhlikova_Mrrr
 
         private void buttonTrain_Click(object sender, EventArgs e)
         {
-            chart_Eavr.Series[0].Points.Clear();
             network.Train(network);//network.Train(network); было так
 
             for (int i = 0; i < network.E_error_avr.Length; i++)
