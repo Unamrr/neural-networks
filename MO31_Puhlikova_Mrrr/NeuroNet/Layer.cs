@@ -14,8 +14,8 @@ namespace MO31_Puhlikova_Mrrr.NeuroNet
 
         protected int numofneurons;
         protected int numofprevneurons;
-        protected const double learningrate = 0.18d;
-        protected const double momentum = 0.06d;
+        protected const double learningrate = 0.15d;
+        protected const double momentum = 0.3d;
         protected double[,] lastdeltaweights;
         protected Neuron[] neurons;
 
@@ -107,91 +107,83 @@ namespace MO31_Puhlikova_Mrrr.NeuroNet
                     break;
 
                 case MemoryMode.INIT:
-                    MessageBox.Show("!!! В Н И М А Н И Е !!!\nФайл " + name_Layer + "_memory.csv" +
-                        " синаптических весов\nНЕ НАЙДЕН!!!\nПосле нажатия кнопки ОК автоматически проинициализируются веса и создастся отсутствующий файл," +
-                        " нейросеть вернётся к исходному состоянию <<новорожденности>>, и потребуется обучить её ЗАНОВО.",
-                        "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    MessageBox.Show("!!! В Н И М А Н И Е !!!\nФайл " + name_Layer + "_memory.csv синаптических весов " +
+                    "\nНЕ НАЙДЕН!!!\nПосле нажатия кнопки ОК автоматически создастся отсутствующий файл, " +
+                    "нейросеть вернётся к исходному состоянию <<новорождённости>>, и потребуется обучать её ЗАНОВО.",
+                    "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 
                     Random random = new Random();
-
                     double tmpRatio;
                     double tmpShift;
-
-                    // Генерация случайных весов
+                    double[] tmpArr = new double[numofprevneurons + 1];
                     tmpStrWeights = new string[numofneurons];
 
-                    double[,] weightsInit =
-                        new double[numofneurons, numofprevneurons + 1];
-
-                    double sum = 0.0;
-                    int count = numofneurons * (numofprevneurons + 1);
-
+                    double targetVariance = 1.0;
                     for (int i = 0; i < numofneurons; i++)
                     {
+                        // Генерация случайных значений
                         for (int j = 0; j < numofprevneurons + 1; j++)
                         {
-                            weightsInit[i, j] = random.NextDouble();
-                            sum += weightsInit[i, j];
+                            tmpArr[j] = random.NextDouble();
                         }
-                    }
 
-                    // Вычисление среднего значения
-                    double mean = sum / count;
+                        // Вычисление среднего арифметического
+                        tmpShift = 0.0;
 
-                    // Центрирование весов относительно нуля
-                    for (int i = 0; i < numofneurons; i++)
-                    {
                         for (int j = 0; j < numofprevneurons + 1; j++)
                         {
-                            weightsInit[i, j] -= mean;
+                            tmpShift += tmpArr[j];
                         }
-                    }
 
-                    // Вычисление стандартного отклонения
-                    double variance = 0.0;
+                        tmpShift /= numofprevneurons + 1;
 
-                    for (int i = 0; i < numofneurons; i++)
-                    {
+                        // Вычитание среднего арифметического
                         for (int j = 0; j < numofprevneurons + 1; j++)
                         {
-                            variance += weightsInit[i, j] * weightsInit[i, j];
+                            tmpArr[j] -= tmpShift;
                         }
-                    }
 
-                    double stdDev = Math.Sqrt(variance / count);
-
-                    // Целевое стандартное отклонение
-                    double targetStdDev = 1.0 / Math.Sqrt(numofprevneurons);
-
-                    tmpRatio = stdDev > 0.0
-                        ? targetStdDev / stdDev
-                        : 1.0;
-
-                    // Масштабирование весов
-                    for (int i = 0; i < numofneurons; i++)
-                    {
-                        tmpStr = "";
+                        // Вычисление дисперсии
+                        double variance = 0.0;
 
                         for (int j = 0; j < numofprevneurons + 1; j++)
                         {
-                            weightsInit[i, j] *= tmpRatio;
+                            variance += tmpArr[j] * tmpArr[j];
+                        }
 
-                            if (j > 0)
-                                tmpStr += ";";
+                        variance /= numofprevneurons + 1;
 
-                            tmpStr += weightsInit[i, j].ToString(
-                                "R",
+                        // Корректировка дисперсии
+                        if (variance > 0.0)
+                        {
+                            tmpRatio = Math.Sqrt(targetVariance / variance);
+                        }
+                        else
+                        {
+                            tmpRatio = 0.0;
+                        }
+
+                        // Сохранение весов
+                        for (int j = 0; j < numofprevneurons + 1; j++)
+                        {
+                            weights[i, j] = tmpArr[j] * tmpRatio;
+                        }
+
+                        // Формирование строки CSV
+                        tmpStr = weights[i, 0].ToString(
+                            System.Globalization.CultureInfo.InvariantCulture);
+
+                        for (int j = 1; j < numofprevneurons + 1; j++)
+                        {
+                            tmpStr += ";" + weights[i, j].ToString(
                                 System.Globalization.CultureInfo.InvariantCulture);
                         }
 
                         tmpStrWeights[i] = tmpStr;
                     }
 
-                    // Сохранение весов в CSV
-                    Directory.CreateDirectory(pathDirWeights);
                     File.WriteAllLines(path, tmpStrWeights);
-
-                    return weightsInit;
+                    break;
             }
 
             return weights;
