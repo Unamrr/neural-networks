@@ -33,7 +33,7 @@ namespace MO31_Puhlikova_Mrrr.NeuroNet
         {
             input_layer = new InputLayer(NetworkMode.Train);//
 
-            int epoches = 10;
+            int epoches = 8;
             double tmpSumError;
             double[] errors;
             double[] temp_gsums1;
@@ -73,6 +73,14 @@ namespace MO31_Puhlikova_Mrrr.NeuroNet
                     hidden_layer1.BackwardPass(temp_gsums1);
                 }
                 e_error_avr[k] /= input_layer.Trainset.GetLength(0);
+
+                if (e_error_avr[k] < 0.0015)
+                {
+                    Array.Resize(ref e_error_avr, k + 1);
+                    break;
+                }
+
+
             }
             input_layer = null;
 
@@ -133,6 +141,12 @@ namespace MO31_Puhlikova_Mrrr.NeuroNet
                    
                 }
                 e_error_avr[k] /= input_layer.Testset.GetLength(0);
+                //если ошибка стала меньше 0ю001 решение сошлось обучение завершено
+                /*if (e_error_avr[k] < 0.001)
+                {
+                    Array.Resize(ref e_error_avr, k + 1);
+                    break;
+                }*/
             }
             input_layer = null;
 
