@@ -84,10 +84,10 @@ namespace MO31_Puhlikova_Mrrr.NeuroNet
 
 
 
-            string pathFileWeights = AppDomain.CurrentDomain.BaseDirectory;
-            hidden_layer1.WeightInitialize(MemoryMode.SET, pathFileWeights + nameof(hidden_layer1) + "_memory.csv");
-            hidden_layer2.WeightInitialize(MemoryMode.SET, pathFileWeights + nameof(hidden_layer2) + "_memory.csv");
-            output_layer.WeightInitialize(MemoryMode.SET, pathFileWeights + nameof(output_layer) + "_memory.csv");
+            //string pathFileWeights = AppDomain.CurrentDomain.BaseDirectory;
+            hidden_layer1.WeightInitialize(MemoryMode.SET, nameof(hidden_layer1) + "_memory.csv");
+            hidden_layer2.WeightInitialize(MemoryMode.SET, nameof(hidden_layer2) + "_memory.csv");
+            output_layer.WeightInitialize(MemoryMode.SET, nameof(output_layer) + "_memory.csv");
 
 
         }
@@ -129,10 +129,8 @@ namespace MO31_Puhlikova_Mrrr.NeuroNet
                     }
                     e_error_avr[k] += tmpSumError / errors.Length;
 
-                    
-                    temp_gsums2 = output_layer.BackwardPass(errors);
-                    temp_gsums1 = hidden_layer2.BackwardPass(temp_gsums2);
-                    hidden_layer1.BackwardPass(temp_gsums1);
+
+                   
                 }
                 e_error_avr[k] /= input_layer.Testset.GetLength(0);
             }
