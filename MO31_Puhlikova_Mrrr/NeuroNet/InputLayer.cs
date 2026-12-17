@@ -61,7 +61,7 @@ namespace MO31_Puhlikova_Mrrr.NeuroNet
         //ДОПИСАТЬ ДЗ 
         public void Shuffling_Array_Rows(double[,] arr)
         {
-            Random random = new Random();
+            Random random = new Random(1);
             int rows = arr.GetLength(0);   // сколько строк
             int cols = arr.GetLength(1);   // сколько столбцов (16)
 
